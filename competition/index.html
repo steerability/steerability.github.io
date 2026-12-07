@@ -196,7 +196,7 @@
   <div class="intake">
     <div>
       <p>Final intake:</p>
-      <p class="intake-when" id="intake-when">Nov 23, 2026 AoE</p>
+      <p class="intake-when" id="intake-when">Dec 5, 2026 AoE</p>
     </div>
     <div class="countdown" id="intake-countdown" role="timer">
       <span class="cd-unit"><span class="cd-num" data-unit="days">--</span><span class="cd-lbl">days</span></span>
@@ -352,13 +352,24 @@
 
     var nums = {};
     document.querySelectorAll('#intake-countdown [data-unit]').forEach(function(n) { nums[n.dataset.unit] = n; });
+    var countdown = document.getElementById('intake-countdown');
     var when = document.getElementById('intake-when');
 
     function pad(n) { return (n < 10 ? '0' : '') + n; }
 
+    // Returns false once the final intake has closed, which stops the ticking
     function render() {
       var now = Date.now();
-      var next = INTAKES.find(function(t) { return t > now; }) || INTAKES[INTAKES.length - 1];
+      var next = INTAKES.find(function(t) { return t > now; });
+      // Step back into the AoE calendar day the intake closes on
+      var d = new Date((next || INTAKES[INTAKES.length - 1]) - 12 * 60 * 60 * 1000 - 1);
+      when.textContent = MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear() + ' AoE';
+      if (!next) {
+        // The final intake has closed: the timer gives way to a fixed label
+        countdown.removeAttribute('role');
+        countdown.innerHTML = '<span class="cd-num">Passed</span>';
+        return false;
+      }
       // Round up, so the final second reads 00:00:00:01 and the counter resets
       // to the next intake's full count at the intake itself rather than lingering on zero
       var secs = Math.ceil((next - now) / 1000);
@@ -366,15 +377,12 @@
       nums.hours.textContent   = pad(Math.floor(secs / 3600) % 24);
       nums.minutes.textContent = pad(Math.floor(secs / 60) % 60);
       nums.seconds.textContent = pad(secs % 60);
-      // Step back into the AoE calendar day the intake closes on
-      var d = new Date(next - 12 * 60 * 60 * 1000 - 1);
-      when.textContent = MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear() + ' AoE';
+      return true;
     }
 
     // Intakes fall on whole seconds, so re-render just after each second boundary
     function tick() {
-      render();
-      setTimeout(tick, 1000 - Date.now() % 1000 + 20);
+      if (render()) setTimeout(tick, 1000 - Date.now() % 1000 + 20);
     }
     tick();
   })();
