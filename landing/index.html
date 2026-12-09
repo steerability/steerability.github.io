@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
-  // The chosen style, applied before first paint. Styles: moss (default), paper, graphite.
-  (function () { try { var s = localStorage.getItem('steer-style'); if (s && s !== 'moss') document.documentElement.setAttribute('data-style', s); } catch (e) {} })();
+  // The chosen style, applied before first paint. Styles: graphite (default), moss, paper.
+  (function () { try { var s = localStorage.getItem('steer-style'); if (s && s !== 'graphite') document.documentElement.setAttribute('data-style', s); } catch (e) {} })();
 </script>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -43,9 +43,9 @@
 <footer class="foot">IBM Research</footer>
 
 <div class="palette" role="group" aria-label="Page style" id="palette">
+  <button type="button" data-style="graphite" aria-label="Graphite" title="Graphite" style="--sw:#0f1014;--sw-glyph:#d4d7e2"></button>
   <button type="button" data-style="moss" aria-label="Moss" title="Moss" style="--sw:#0c2a1d;--sw-glyph:#ff8a3d"></button>
   <button type="button" data-style="paper" aria-label="Paper" title="Paper" style="--sw:#f4f5f7;--sw-glyph:#17181c"></button>
-  <button type="button" data-style="graphite" aria-label="Graphite" title="Graphite" style="--sw:#0f1014;--sw-glyph:#d4d7e2"></button>
 </div>
 
 <script src="steer-engine.js"></script>
